@@ -2,62 +2,52 @@
 
 ## What You Need First
 
-- Claude Code (already installed)
+- Claude Code (the CLI tool, not the desktop app)
 - jq: run `brew install jq` (macOS) or `sudo apt install jq` (Linux)
 
-## Install
+## Install (or Update)
 
-Open your terminal and run this one command. Replace `VAULT_PATH` with the actual path to wherever you saved the `claude-token-optimizer` folder:
+One command. It removes any old version first, then installs clean.
 
 ```bash
-VAULT_PATH=~/path/to/your/obsidian-vault  # <-- CHANGE THIS
-
-bash "$VAULT_PATH/claude-token-optimizer/install.sh" /path/to/your/project
+bash ~/path/to/claude-token-optimizer/install.sh /path/to/your/project
 ```
 
-That's it for the terminal. Now open Claude Code in your project and type:
+Replace both paths with your actual paths. Then open Claude Code in your project and type:
 
 ```
 /token-optimize setup
 ```
 
-Claude handles everything else — detects your framework, configures settings, wires up hooks, and audits your CLAUDE.md.
+That's it. Same command for first install or update — always clean.
 
-## What Just Happened
+## What the Installer Does
 
-The install script did two things:
+1. **Removes** old hook scripts from `~/.claude/hooks/` (if any exist)
+2. **Installs** fresh hook scripts to `~/.claude/hooks/`
+3. **Removes** old skill from your project's `.claude/skills/token-optimize/` (if it exists)
+4. **Installs** fresh skill to your project's `.claude/skills/token-optimize/`
 
-1. Copied 4 hook scripts to `~/.claude/hooks/` — these filter noisy output from tests, builds, and logs to save tokens. Shared across all your projects. Only needs to happen once per machine.
-2. Copied the skill into your project at `.claude/skills/token-optimize/` — this is what makes `/token-optimize` available inside Claude Code. Needs to happen once per project.
+Then `/token-optimize setup` in Claude Code configures everything else (settings, CLAUDE.md, permissions).
 
 ## Adding to Another Project
 
-The hooks are already on your machine. You just need the skill:
+Same command, different project path:
 
 ```bash
-bash "$VAULT_PATH/claude-token-optimizer/install.sh" /path/to/another/project
+bash ~/path/to/claude-token-optimizer/install.sh /path/to/another/project
 ```
 
-Then in Claude Code: `/token-optimize setup`
+Hooks are already on your machine from the first run — the installer just verifies they're current.
 
 ## Setting Up a New Machine
 
-Same as the first install — run `install.sh` once with any project path. It handles both the hooks and the skill.
-
-## Verify Everything Works
-
-In Claude Code, type:
-
-```
-/token-optimize audit
-```
-
-This checks that hooks exist, settings are correct, and flags anything misconfigured.
+Same command. It handles everything.
 
 ## Uninstall
 
 ```bash
-# Remove hooks (all projects on this machine)
+# Remove hooks (affects all projects on this machine)
 rm ~/.claude/hooks/filter-test-output.sh
 rm ~/.claude/hooks/filter-build-output.sh
 rm ~/.claude/hooks/filter-log-output.sh
@@ -67,5 +57,5 @@ rm ~/.claude/hooks/auto-format.sh
 rm -rf /path/to/project/.claude/skills/token-optimize
 
 # Clean up settings — open .claude/settings.json in the project
-# and remove the "hooks" and "MAX_THINKING_TOKENS" entries
+# and remove the "hooks", "effortLevel", and "MAX_THINKING_TOKENS" entries
 ```
