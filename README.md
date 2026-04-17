@@ -1,6 +1,6 @@
 # Claude Token Optimizer
 
-A skill + hooks package for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that reduces token usage 40-70% without degrading output quality.
+A skill + hooks package for [Claude Code](https://docs.anthropic.com/en/docs/claude-code) that reduces token usage 40-70% without degrading output quality (according to Claude).
 
 Installs a thinking token cap, output-filtering hooks, permission allowlists, and compaction instructions — all auto-configured based on your project's language and framework.
 
